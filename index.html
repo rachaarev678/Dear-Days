@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dear Days — A Little Diary</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
+
+:root {
+  --purple:#C8B8E8;
+  --deep:#8975AE;
+  --ink:#514765;
+  --muted:#9389A4;
+  --cream:#FBF9FF;
+  --white:#fff;
+  --line:#EEE8F7;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:24px 14px 50px;
+  font-family:'DM Sans',sans-serif;
+  color:var(--ink);
+  background:linear-gradient(145deg,#F8F4FF,#FDFBFF 55%,#F2ECFC);
+}
+.container{max-width:760px;margin:auto}
+header{
+  display:flex;justify-content:space-between;align-items:center;
+  margin:5px 0 24px;
+}
+.logo{font-family:'Playfair Display',serif;font-size:25px;color:var(--deep)}
+.date{font-size:12px;color:var(--muted)}
+.hero{
+  background:linear-gradient(135deg,#E9E0F8,#D9CBEF);
+  border-radius:26px;padding:30px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  overflow:hidden;min-height:205px;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;font-size:32px;
+  font-weight:500;margin:0 0 10px;color:#594A75;
+}
+.hero p{font-size:13px;line-height:1.7;color:#76678F;margin:0}
+.cat{width:145px;max-width:38%;flex-shrink:0}
+.card{
+  background:rgba(255,255,255,.86);
+  border:1px solid var(--line);
+  border-radius:22px;padding:22px;margin-top:18px;
+  box-shadow:0 7px 25px rgba(111,87,151,.055);
+}
+h2{font-family:'Playfair Display',serif;font-weight:500;font-size:21px;margin:0 0 15px}
+.small{font-size:12px;color:var(--muted);line-height:1.7}
+.quote{
+  background:#F6F1FC;border-radius:15px;padding:17px;
+  font-family:'Playfair Display',serif;font-size:17px;
+  line-height:1.6;color:#75648F;
+}
+.moods{display:flex;flex-wrap:wrap;gap:9px}
+.mood{
+  border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:30px;font:inherit;font-size:12px;
+  cursor:pointer;
+}
+.mood.active{background:#E9E0F7;border-color:var(--purple);color:#6E5B91}
+textarea{
+  width:100%;min-height:125px;resize:vertical;
+  border:1px solid var(--line);border-radius:15px;
+  padding:14px;background:#FDFBFF;color:var(--ink);
+  font:14px/1.7 'DM Sans',sans-serif;outline:none;
+}
+textarea:focus{border-color:var(--purple)}
+button,.file-label{
+  border:0;border-radius:30px;padding:11px 18px;
+  background:var(--purple);color:#51436D;
+  font:600 12px 'DM Sans',sans-serif;cursor:pointer;
+}
+button:hover,.file-label:hover{filter:brightness(.97)}
+.secondary{background:#F1ECF8}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.memory{
+  padding:14px 0;border-bottom:1px solid var(--line);
+}
+.memory:last-child{border:0}
+.memory strong{font-size:13px}
+.memory p{font-size:13px;line-height:1.6;white-space:pre-wrap;margin:7px 0;color:#716781}
+.memory small{color:var(--muted);font-size:11px}
+.delete{padding:7px 12px;background:#F8EFF4;color:#9B6E83}
+.calendar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.calendar-head button{padding:7px 12px}
+.calendar{
+  display:grid;grid-template-columns:repeat(7,1fr);gap:7px;text-align:center;
+}
+.day-name{font-size:10px;color:var(--muted);padding:7px 0}
+.day{
+  border:0;background:#FAF8FD;border-radius:12px;
+  padding:10px 0;color:var(--ink);font-size:12px;
+  position:relative;min-height:38px;
+}
+.day.today{outline:1px solid var(--deep)}
+.day.has-memory:after{
+  content:"";position:absolute;bottom:4px;left:50%;
+  transform:translateX(-50%);width:4px;height:4px;
+  background:var(--deep);border-radius:50%;
+}
+.day.selected{background:#E7DDF5}
+#calendarNote{margin-top:13px;background:#F8F5FC;border-radius:13px;padding:13px;font-size:12px;line-height:1.7}
+.history-item{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}
+.player{
+  background:linear-gradient(135deg,#F1EBFA,#FAF7FF);
+  border-radius:17px;padding:17px;
+}
+.track{font-size:13px;font-weight:600;margin-bottom:4px}
+.player audio{width:100%;height:38px;margin-top:12px}
+.file-label{display:inline-block;margin-top:12px}
+input[type=file]{display:none}
+footer{text-align:center;color:#A69AB8;font-size:11px;margin-top:28px}
+@media(max-width:480px){
+  body{padding:17px 12px 35px}
+  .hero{padding:24px 18px}
+  .hero h1{font-size:27px}
+  .cat{width:115px}
+  .card{padding:18px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">Dear Days <span style="font-size:14px">✧</span></div>
+  <div class="date" id="todayDate"></div>
+</header>
+
+<section class="hero">
+  <div>
+    <p style="letter-spacing:2px">A LITTLE SPACE FOR YOU</p>
+    <h1>Hello, lovely soul.</h1>
+    <p>Take a breath. You're allowed<br>to grow at your own pace. ♡</p>
+  </div>
+  <svg class="cat" viewBox="0 0 180 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M34 95 C12 83 20 55 42 64 C50 34 75 30 91 42 C111 25 139 43 140 67 C166 61 172 94 151 104" fill="#F9F5FF" stroke="#9B88BB" stroke-width="3" stroke-linecap="round"/>
+    <path d="M43 67 L45 35 L69 51 M112 48 L137 34 L135 69" fill="#F9F5FF" stroke="#9B88BB" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M52 86 Q59 94 66 86 M105 86 Q112 94 119 86" stroke="#78678F" stroke-width="3" stroke-linecap="round"/>
+    <path d="M82 97 Q86 102 90 97" stroke="#C58EAA" stroke-width="2" stroke-linecap="round"/>
+    <path d="M86 102 Q90 108 94 102" stroke="#C58EAA" stroke-width="2" stroke-linecap="round"/>
+    <path d="M35 101 Q90 142 145 101 Q145 143 91 144 Q40 144 35 101Z" fill="#F9F5FF" stroke="#9B88BB" stroke-width="3"/>
+    <path d="M145 123 Q171 126 160 105" stroke="#9B88BB" stroke-width="7" stroke-linecap="round"/>
+    <path d="M71 128 Q80 117 88 130 M94 130 Q103 117 111 128" stroke="#9B88BB" stroke-width="3" stroke-linecap="round"/>
+    <path d="M18 29 L22 22 M15 25 L25 25 M157 42 L161 35 M154 38 L164 38" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+</section>
+
+<section class="card">
+  <h2>Today's little thought</h2>
+  <div class="quote" id="quote"></div>
+  <p class="small" style="margin-bottom:0">A gentle reminder for today. ✦</p>
+</section>
+
+<section class="card">
+  <h2>How are you feeling?</h2>
+  <p class="small">Whatever you're feeling, it's okay to feel it.</p>
+  <div class="moods" id="moods">
+    <button class="mood" data-mood="Happy">Happy</button>
+    <button class="mood" data-mood="Loved">Loved</button>
+    <button class="mood" data-mood="Cloudy">Cloudy</button>
+    <button class="mood" data-mood="Quiet">Quiet</button>
+    <button class="mood" data-mood="Sleepy">Sleepy</button>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Dear diary...</h2>
+  <p class="small">Write anything that's on your mind today.</p>
+  <textarea id="diary" maxlength="1000" placeholder="Today, I feel..."></textarea>
+  <div class="row small" style="margin-top:8px">
+    <span id="count">0 / 1000</span>
+    <span id="selectedMood">No mood selected</span>
+  </div>
+  <div class="actions">
+    <button id="saveDiary">Save my day ♡</button>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Little Memories</h2>
+  <p class="small">Little moments worth keeping.</p>
+  <div id="memories"></div>
+</section>
+
+<section class="card">
+  <h2>My Calendar</h2>
+  <div class="calendar-head">
+    <button class="secondary" id="prevMonth">‹</button>
+    <strong id="monthLabel"></strong>
+    <button class="secondary" id="nextMonth">›</button>
+  </div>
+  <div class="calendar" id="calendar"></div>
+  <div id="calendarNote">Choose a date to see your little memory.</div>
+</section>
+
+<section class="card">
+  <h2>Mood History</h2>
+  <p class="small">A little look at how you've been feeling.</p>
+  <div id="history"></div>
+</section>
+
+<section class="card">
+  <h2>Your little soundtrack ♡</h2>
+  <p class="small">Choose a song from your device and enjoy your quiet moment.</p>
+  <div class="player">
+    <div class="track" id="trackName">A song for your day</div>
+    <div class="small" id="trackInfo">No song selected yet</div>
+    <label class="file-label" for="musicFile">Choose music ♫</label>
+    <input type="file" id="musicFile" accept="audio/*">
+    <audio id="audio" controls></audio>
+  </div>
+</section>
+
+<footer>Made with a little love · Dear Days ✧</footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const today = new Date();
+const dateKey = d => {
+  const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');
+  return `${y}-${m}-${day}`;
+};
+const prettyDate = key => new Date(key+'T12:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+$('todayDate').textContent=today.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});
+
+const quotes=[
+  "You don't have to figure everything out today.",
+  "Little steps are still progress.",
+  "Be gentle with yourself. You're learning.",
+  "Even quiet days are part of your story.",
+  "You deserve the kindness you give to others.",
+  "It's okay to take your time."
+];
+$('quote').textContent=quotes[Math.floor((Date.now()-new Date(today.getFullYear(),0,0))/(1000*60*60*24))%quotes.length];
+
+let memories=[];
+try{memories=JSON.parse(localStorage.getItem('dearDaysMemories')||'[]')}catch(e){memories=[]}
+let chosenMood='';
+let calendarDate=new Date(today.getFullYear(),today.getMonth(),1);
+let selectedDate=dateKey(today);
+
+function saveStorage(){
+  localStorage.setItem('dearDaysMemories',JSON.stringify(memories));
+}
+function renderMemories(){
+  const area=$('memories');
+  area.innerHTML='';
+  if(!memories.length){
+    area.innerHTML='<p class="small">Your memories will appear here. ♡</p>';
+    return;
+  }
+  [...memories].reverse().forEach(item=>{
+    const div=document.createElement('div');
+    div.className='memory';
+    const top=document.createElement('div');top.className='row';
+    const title=document.createElement('strong');
+    title.textContent=item.mood||'A little memory';
+    const del=document.createElement('button');del.className='delete';del.textContent='Delete';
+    del.onclick=()=>{
+      memories=memories.filter(m=>m.id!==item.id);
+      saveStorage();renderAll();
+    };
+    top.append(title,del);
+    const content=document.createElement('p');content.textContent=item.text;
+    const date=document.createElement('small');date.textContent=prettyDate(item.isoDate||item.date);
+    div.append(top,content,date);
+    area.append(div);
+  });
+}
+document.querySelectorAll('.mood').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    chosenMood=btn.dataset.mood;
+    document.querySelectorAll('.mood').forEach(b=>b.classList.toggle('active',b===btn));
+    $('selectedMood').textContent=chosenMood;
+  });
+});
+$('diary').addEventListener('input',()=>{
+  $('count').textContent=$('diary').value.length+' / 1000';
+});
+$('saveDiary').addEventListener('click',()=>{
+  const content=$('diary').value.trim();
+  if(!content){alert('Write a little something first ♡');return}
+  const key=dateKey(today);
+  memories=memories.filter(m=>(m.isoDate||m.date)!==key);
+  memories.push({id:Date.now(),isoDate:key,text:content,mood:chosenMood||'A little memory'});
+  saveStorage();
+  $('diary').value='';
+  $('count').textContent='0 / 1000';
+  chosenMood='';
+  document.querySelectorAll('.mood').forEach(b=>b.classList.remove('active'));
+  $('selectedMood').textContent='No mood selected';
+  renderAll();
+  alert('Your little memory has been saved ♡');
+});
+function renderCalendar(){
+  const year=calendarDate.getFullYear(),month=calendarDate.getMonth();
+  $('monthLabel').textContent=calendarDate.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+  const area=$('calendar');area.innerHTML='';
+  ['Min','Sen','Sel','Rab','Kam','Jum','Sab'].forEach(n=>{
+    const el=document.createElement('div');el.className='day-name';el.textContent=n;area.append(el);
+  });
+  const first=new Date(year,month,1).getDay();
+  const total=new Date(year,month+1,0).getDate();
+  for(let i=0;i<first;i++){area.append(document.createElement('div'))}
+  for(let d=1;d<=total;d++){
+    const key=dateKey(new Date(year,month,d));
+    const el=document.createElement('button');el.className='day';el.textContent=d;
+    if(key===dateKey(today))el.classList.add('today');
+    if(memories.some(m=>(m.isoDate||m.date)===key))el.classList.add('has-memory');
+    if(key===selectedDate)el.classList.add('selected');
+    el.onclick=()=>{
+      selectedDate=key;renderCalendar();
+      const item=memories.find(m=>(m.isoDate||m.date)===key);
+      $('calendarNote').textContent=item?`${item.mood}: ${item.text}`:'No memory saved for this day.';
+    };
+    area.append(el);
+  }
+}
+$('prevMonth').onclick=()=>{calendarDate.setMonth(calendarDate.getMonth()-1);renderCalendar()};
+$('nextMonth').onclick=()=>{calendarDate.setMonth(calendarDate.getMonth()+1);renderCalendar()};
+function renderHistory(){
+  const area=$('history');area.innerHTML='';
+  const recent=[...memories].reverse().slice(0,7);
+  if(!recent.length){area.innerHTML='<p class="small">Your mood history will appear here.</p>';return}
+  recent.forEach(m=>{
+    const el=document.createElement('div');el.className='history-item';
+    const mood=document.createElement('strong');mood.textContent=m.mood;
+    const date=document.createElement('span');date.textContent=prettyDate(m.isoDate||m.date);
+    el.append(mood,date);area.append(el);
+  });
+}
+function renderAll(){renderMemories();renderCalendar();renderHistory()}
+renderAll();
+
+const audio=$('audio');
+let currentAudioUrl='';
+$('musicFile').addEventListener('change',event=>{
+  const file=event.target.files[0];
+  if(!file)return;
+  if(currentAudioUrl)URL.revokeObjectURL(currentAudioUrl);
+  currentAudioUrl=URL.createObjectURL(file);
+  audio.src=currentAudioUrl;
+  $('trackName').textContent=file.name;
+  $('trackInfo').textContent='Your selected song ♡';
+  audio.load();
+});
+</script>
+</body>
+  </html>
+      
